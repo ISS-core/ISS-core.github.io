@@ -304,23 +304,36 @@
             min-width: 600px;
         }
 
-        @media (max-width: 768px)
-    .container, .dashboard, .card, form {
-        width: 100% !important;
-        max-width: 100% !important;
-        flex-direction: column !important;
-    }
-    input, select, button {
-        width: 100% !important;
-        margin-bottom: 10px;
-        font-size: 16px; /* Para hindi mag-auto zoom ang iPhone/Android pag nag-type */
-    }
+        @media (max-width: 768px) {
+  /* 1. Gawing full-width stacked (1 column) ang 3 status cards sa itaas */
+  .stats-grid, .cards-container, .summary-cards, .dashboard-cards {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+
+  .stats-grid > div, .cards-container > div, .summary-cards > div, .dashboard-cards > div {
+    width: 100% !important;
+    min-height: auto !important;
+  }
+
+  /* 2. I-stack ang Category ID input at Save Product button para hindi masikip */
+  .form-row, .form-group-inline, .button-group {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+
+  input, select, button {
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
 }
+
     </style>
 </head>
 
 <body>
-
     <div class="container">
         <h1>Inventory & Sales System</h1>
 
@@ -346,8 +359,7 @@
                         <div class="status-cards-grid"
                         style="background: white; padding: 18px; border-radius: 10px; border-left: 5px solid #2563eb; box-shadow: 0 2px 5px rgba(0,0,0,0.06);">
                         <div style="font-size: 0.8rem; color: #64748b; font-weight: 600;">SYSTEM MODULE</div>
-                        <div style="font-size: 1.2rem; font-weight: 700; color: #0f172a;">Inventory and Sales System
-                        </div>
+                        <div style="font-size: 1.2rem; font-weight: 700; color: #0f172a;">Inventory and Sales System</div>
                     </div>
                     <div class="status-cards-grid"
                         style="background: white; padding: 18px; border-radius: 10px; border-left: 5px solid #16a34a; box-shadow: 0 2px 5px rgba(0,0,0,0.06);">
