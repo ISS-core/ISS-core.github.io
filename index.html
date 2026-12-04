@@ -293,6 +293,16 @@
             margin-top: 0;
             margin-right: 0;
         }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .table-responsive table {
+            min-width: 600px;
+        }
     </style>
 </head>
 
@@ -382,6 +392,7 @@
 
             <!-- INVENTORY TABLE -->
             <h3>Products & Inventory</h3>
+            <div class="table-responsive">
             <table>
                 <thead>
                     <tr>
@@ -395,9 +406,11 @@
                 </thead>
                 <tbody id="inventoryTableBody"></tbody>
             </table>
+            </div>
 
             <!-- ORDERS & SALES REPORT TABLE -->
             <h3 id="ordersSectionTitle">Orders & Sales Report</h3>
+            <div class="table-responsive">
             <table>
                 <thead>
                     <tr>
@@ -413,8 +426,7 @@
                 </thead>
                 <tbody id="salesTableBody"></tbody>
             </table>
-        </div>
-    </div>
+            </div>
 
     <script>
         const API_URL = 'https://inventory-backend-i2ld.onrender.com/api';
