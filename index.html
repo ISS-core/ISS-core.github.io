@@ -303,6 +303,32 @@
         .table-responsive table {
             min-width: 600px;
         }
+
+        @media (max-width: 768px) {
+  /* 1. Gawing full-width stacked (1 column) ang 3 status cards sa itaas */
+  .stats-grid, .cards-container, .summary-cards, .dashboard-cards {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+
+  .stats-grid > div, .cards-container > div, .summary-cards > div, .dashboard-cards > div {
+    width: 100% !important;
+    min-height: auto !important;
+  }
+
+  /* 2. I-stack ang Category ID input at Save Product button para hindi masikip */
+  .form-row, .form-group-inline, .button-group {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+
+  input, select, button {
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}
     </style>
 </head>
 
