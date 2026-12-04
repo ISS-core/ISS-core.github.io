@@ -303,51 +303,6 @@
         .table-responsive table {
             min-width: 600px;
         }
-
-        /* Desktop layout (3 columns) */
-.status-cards-grid {
-  width: 100%;
-  max-width: 1150px;
-  margin: 16px auto;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-
-/* Mobile layout (1 column / full-width stacked) */
-@media screen and (max-width: 768px) {
-  .top-bar {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-    width: 100% !important;
-  }
-
-  .status-cards-grid {
-    grid-template-columns: 1fr !important;
-    width: 100% !important;
-  }
-}
-
-
-  .top-bar {
-    flex-direction: column !important;
-    align-items: stretch !important;
-  }
-}
-
-  /* 2. I-stack ang Category ID input at Save Product button para hindi masikip */
-  .form-row, .form-group-inline, .button-group {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 10px !important;
-  }
-
-  input, select, button {
-    width: 100% !important;
-    box-sizing: border-box !important;
-  }
-}
     </style>
 </head>
 
@@ -373,7 +328,9 @@
             <div class="top-bar">
                 <h2>Welcome, <span id="displayUser"></span> (<span id="displayRole"></span>)</h2>
                 <!-- PALITAN ANG PARENT DIV NG TATLONG CARDS NITO: -->
-                    <div class="status-cards-grid"
+                    <div
+                        style="max-width: 1150px; margin: 16px auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+                        <div class="status-cards-grid"
                         style="background: white; padding: 18px; border-radius: 10px; border-left: 5px solid #2563eb; box-shadow: 0 2px 5px rgba(0,0,0,0.06);">
                         <div style="font-size: 0.8rem; color: #64748b; font-weight: 600;">SYSTEM MODULE</div>
                         <div style="font-size: 1.2rem; font-weight: 700; color: #0f172a;">Inventory and Sales System
