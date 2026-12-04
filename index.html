@@ -1,693 +1,723 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inventory & Sales System</title>
     <style>
         /* Global Reset & Clean Font */
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-}
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
 
-body {
-  background-color: #f1f5f9;
-  color: #1e293b;
-  line-height: 1.6;
-  padding-bottom: 50px;
-}
+        body {
+            background-color: #f1f5f9;
+            color: #1e293b;
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
 
-/* Top Branded Header Bar */
-h1 {
-  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-  color: #ffffff;
-  padding: 18px 32px;
-  font-size: 1.5rem;
-  font-weight: 700;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 24px;
-}
+        /* Top Branded Header Bar */
+        h1 {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: #ffffff;
+            padding: 18px 32px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
 
-h1::before {
-  content: "📦";
-  font-size: 1.6rem;
-}
+        h1::before {
+            content: "📦";
+            font-size: 1.6rem;
+        }
 
-/* Center All Main Sections */
-body > div, form, table, h2, h3 {
-  max-width: 1100px;
-  margin-left: auto;
-  margin-right: auto;
-}
+        /* Center All Main Sections */
+        body>div,
+        form,
+        table,
+        h2,
+        h3 {
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+        }
 
-/* Section Titles */
-h2 {
-  font-size: 1.35rem;
-  color: #0f172a;
-  margin-top: 20px;
-  margin-bottom: 12px;
-  padding-bottom: 6px;
-  border-bottom: 2px solid #cbd5e1;
-}
+        /* Section Titles */
+        h2 {
+            font-size: 1.35rem;
+            color: #0f172a;
+            margin-top: 20px;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #cbd5e1;
+        }
 
-h3 {
-  font-size: 1.1rem;
-  color: #1e3a8a;
-  margin-top: 24px;
-  margin-bottom: 10px;
-}
+        h3 {
+            font-size: 1.1rem;
+            color: #1e3a8a;
+            margin-top: 24px;
+            margin-bottom: 10px;
+        }
 
-/* Clean Card Boxes for Login & Forms (Hindi na sabog ang grid!) */
-form, #login-section, .card {
-  background: #ffffff;
-  padding: 22px 24px;
-  border-radius: 10px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
-  border: 1px solid #e2e8f0;
-  margin-bottom: 20px;
-}
+        /* Clean Card Boxes for Login & Forms (Hindi na sabog ang grid!) */
+        form,
+        #login-section,
+        .card {
+            background: #ffffff;
+            padding: 22px 24px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e2e8f0;
+            margin-bottom: 20px;
+        }
 
-/* Make Login Box Compact & Centered */
-#login-form, form[onsubmit*="login"], form[id*="login"] {
-  max-width: 420px;
-  margin: 30px auto;
-}
+        /* Make Login Box Compact & Centered */
+        #login-form,
+        form[onsubmit*="login"],
+        form[id*="login"] {
+            max-width: 420px;
+            margin: 30px auto;
+        }
 
-/* Form Inputs & Labels */
-label {
-  display: block;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: #475569;
-  margin-top: 10px;
-  margin-bottom: 5px;
-}
+        /* Form Inputs & Labels */
+        label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #475569;
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
 
-input, select {
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  font-size: 0.95rem;
-  background-color: #f8fafc;
-  margin-bottom: 10px;
-}
+        input,
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            background-color: #f8fafc;
+            margin-bottom: 10px;
+        }
 
-input:focus, select:focus {
-  outline: none;
-  border-color: #2563eb;
-  background-color: #ffffff;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-}
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #2563eb;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
 
-/* Buttons */
-button {
-  padding: 9px 16px;
-  border: none;
-  border-radius: 6px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  background-color: #2563eb;
-  color: #ffffff;
-  margin-right: 6px;
-  margin-top: 6px;
-  transition: background-color 0.2s;
-}
+        /* Buttons */
+        button {
+            padding: 9px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            background-color: #2563eb;
+            color: #ffffff;
+            margin-right: 6px;
+            margin-top: 6px;
+            transition: background-color 0.2s;
+        }
 
-button:hover {
-  background-color: #1d4ed8;
-}
+        button:hover {
+            background-color: #1d4ed8;
+        }
 
-/* Secondary & Danger Buttons */
-button[onclick*="cancel"], button[onclick*="Back"], button[onclick*="Refresh"] {
-  background-color: #64748b;
-}
+        /* Secondary & Danger Buttons */
+        button[onclick*="cancel"],
+        button[onclick*="Back"],
+        button[onclick*="Refresh"] {
+            background-color: #64748b;
+        }
 
-button[onclick*="logout"], button[onclick*="delete"], button[onclick*="Cancel"] {
-  background-color: #dc2626;
-}
+        button[onclick*="logout"],
+        button[onclick*="delete"],
+        button[onclick*="Cancel"] {
+            background-color: #dc2626;
+        }
 
-/* Tables (Products & Orders Report) */
-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: #ffffff;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
-  border: 1px solid #e2e8f0;
-  margin-bottom: 28px;
-}
+        /* Tables (Products & Orders Report) */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e2e8f0;
+            margin-bottom: 28px;
+        }
 
-thead {
-  background-color: #1e293b;
-  color: #ffffff;
-}
+        thead {
+            background-color: #1e293b;
+            color: #ffffff;
+        }
 
-th {
-  padding: 12px 15px;
-  text-align: left;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-}
+        th {
+            padding: 12px 15px;
+            text-align: left;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
 
-td {
-  padding: 11px 15px;
-  border-bottom: 1px solid #e2e8f0;
-  font-size: 0.92rem;
-}
+        td {
+            padding: 11px 15px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 0.92rem;
+        }
 
-tbody tr:hover {
-  background-color: #f8fafc;
-}
-#loginSection.card {
-      max-width: 400px;
-      margin: 50px auto;
-      background: #ffffff;
-      padding: 28px;
-      border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
-      border: 1px solid #e2e8f0;
-    }
+        tbody tr:hover {
+            background-color: #f8fafc;
+        }
 
-    #loginSection h2 {
-      text-align: center;
-      margin-bottom: 20px;
-      border-bottom: none;
-      color: #0f172a;
-    }
+        #loginSection.card {
+            max-width: 400px;
+            margin: 50px auto;
+            background: #ffffff;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
+            border: 1px solid #e2e8f0;
+        }
 
-    .form-group {
-      margin-bottom: 14px;
-    }
+        #loginSection h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: none;
+            color: #0f172a;
+        }
 
-    #loginSection .btn-primary {
-      width: 100%;
-      padding: 11px;
-      font-size: 1rem;
-      margin-top: 6px;
-    }
+        .form-group {
+            margin-bottom: 14px;
+        }
 
-    .hidden {
-  display: none !important;
-}
+        #loginSection .btn-primary {
+            width: 100%;
+            padding: 11px;
+            font-size: 1rem;
+            margin-top: 6px;
+        }
 
-/* Gawing compact at horizontal ang Add New Product & Buy Product forms */
-#adminProductForm, #userBuyForm {
-  padding: 16px 20px;
-  margin-bottom: 20px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 12px;
-}
+        .hidden {
+            display: none !important;
+        }
 
-/* Itago ang extra <br> tags sa loob ng form para walang sobrang space */
-#adminProductForm br, #userBuyForm br {
-  display: none;
-}
+        /* Gawing compact at horizontal ang Add New Product & Buy Product forms */
+        #adminProductForm,
+        #userBuyForm {
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 12px;
+        }
 
-/* Title sa pinakataas ng card */
-#adminProductForm h3, #userBuyForm h3 {
-  width: 100%;
-  margin: 0 0 4px 0;
-  font-size: 1.05rem;
-}
+        /* Itago ang extra <br> tags sa loob ng form para walang sobrang space */
+        #adminProductForm br,
+        #userBuyForm br {
+            display: none;
+        }
 
-/* Pagtabi-tabihin ang mga input boxes */
-#adminProductForm .form-group, #userBuyForm .form-group {
-  flex: 1 1 180px;
-  margin-bottom: 0;
-}
+        /* Title sa pinakataas ng card */
+        #adminProductForm h3,
+        #userBuyForm h3 {
+            width: 100%;
+            margin: 0 0 4px 0;
+            font-size: 1.05rem;
+        }
 
-#adminProductForm label, #userBuyForm label {
-  margin-top: 0;
-  margin-bottom: 4px;
-  font-size: 0.82rem;
-}
+        /* Pagtabi-tabihin ang mga input boxes */
+        #adminProductForm .form-group,
+        #userBuyForm .form-group {
+            flex: 1 1 180px;
+            margin-bottom: 0;
+        }
 
-#adminProductForm input, #userBuyForm input, #userBuyForm select {
-  padding: 8px 10px;
-  margin-bottom: 0;
-  font-size: 0.9rem;
-}
+        #adminProductForm label,
+        #userBuyForm label {
+            margin-top: 0;
+            margin-bottom: 4px;
+            font-size: 0.82rem;
+        }
 
-/* Compact Buttons */
-#adminProductForm button, #userBuyForm button {
-  padding: 9px 16px;
-  margin-top: 0;
-  height: 38px;
-}
+        #adminProductForm input,
+        #userBuyForm input,
+        #userBuyForm select {
+            padding: 8px 10px;
+            margin-bottom: 0;
+            font-size: 0.9rem;
+        }
 
-.top-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 12px;
-}
+        /* Compact Buttons */
+        #adminProductForm button,
+        #userBuyForm button {
+            padding: 9px 16px;
+            margin-top: 0;
+            height: 38px;
+        }
 
-.top-bar h2 {
-  margin:  0;
-  padding-bottom: 0;
-  border-bottom: none;
-}
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
 
-.nav-buttons {
-  margin: 0;
-}
+        .top-bar h2 {
+            margin: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
 
-.nav-buttons button {
-  margin-top: 0;
-  margin-right: 0;
-}
+        .nav-buttons {
+            margin: 0;
+        }
 
+        .nav-buttons button {
+            margin-top: 0;
+            margin-right: 0;
+        }
     </style>
 </head>
+
 <body>
 
-<div class="container">
-    <h1>Inventory & Sales System</h1>
+    <div class="container">
+        <h1>Inventory & Sales System</h1>
 
-    <!-- LOGIN SECTION -->
-    <div id="loginSection" class="card">
-        <h2>System Login</h2>
-        <div class="form-group">
-            <input type="text" id="username" placeholder="Username">
+        <!-- LOGIN SECTION -->
+        <div id="loginSection" class="card">
+            <h2>System Login</h2>
+            <div class="form-group">
+                <input type="text" id="username" placeholder="Username">
+            </div>
+            <div class="form-group">
+                <input type="password" id="password" placeholder="Password">
+            </div>
+            <button class="btn-primary" onclick="login()">Login</button>
         </div>
-        <div class="form-group">
-            <input type="password" id="password" placeholder="Password">
+
+        <!-- DASHBOARD SECTION -->
+        <div id="dashboardSection" class="hidden">
+            <div class="top-bar">
+                <h2>Welcome, <span id="displayUser"></span> (<span id="displayRole"></span>)</h2>
+                <div
+                    style="max-width: 1150px; margin: 16px auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+                    <div
+                        style="background: white; padding: 18px; border-radius: 10px; border-left: 5px solid #2563eb; box-shadow: 0 2px 5px rgba(0,0,0,0.06);">
+                        <div style="font-size: 0.8rem; color: #64748b; font-weight: 600;">SYSTEM MODULE</div>
+                        <div style="font-size: 1.2rem; font-weight: 700; color: #0f172a;">Inventory and Sales System
+                        </div>
+                    </div>
+                    <div
+                        style="background: white; padding: 18px; border-radius: 10px; border-left: 5px solid #16a34a; box-shadow: 0 2px 5px rgba(0,0,0,0.06);">
+                        <div style="font-size: 0.8rem; color: #64748b; font-weight: 600;">DATABASE STATUS</div>
+                        <div style="font-size: 1.2rem; font-weight: 700; color: #16a34a;">● PostgreSQL Connected</div>
+                    </div>
+                    <div
+                        style="background: white; padding: 18px; border-radius: 10px; border-left: 5px solid #f59e0b; box-shadow: 0 2px 5px rgba(0,0,0,0.06);">
+                        <div style="font-size: 0.8rem; color: #64748b; font-weight: 600;">CURRENCY & PRICING</div>
+                        <div style="font-size: 1.2rem; font-weight: 700; color: #0f172a;">Philippine Peso (₱ PHP)</div>
+                    </div>
+                </div>
+                <div class="nav-buttons">
+                    <button class="btn-danger" onclick="logout()">Logout</button>
+                </div>
+            </div>
+
+            <!-- ADMIN: ADD / UPDATE PRODUCT -->
+            <div id="adminProductForm" class="card hidden">
+                <h3 id="formTitle">Add New Product</h3>
+                <input type="hidden" id="editProductId">
+                <div class="form-group">
+                    <label>Product Name:</label><br>
+                    <input type="text" id="prodName" placeholder="e.g. Keyboard">
+                </div>
+                <div class="form-group">
+                    <label>Stock Quantity:</label><br>
+                    <input type="number" id="prodStock" min="0" placeholder="0">
+                </div>
+                <div class="form-group">
+                    <label>Price (₱):</label><br>
+                    <input type="number" id="prodPrice" step="0.01" min="0" placeholder="0.00">
+                </div>
+                <div class="form-group">
+                    <label>Category ID:</label><br>
+                    <input type="number" id="prodCategory" value="1" min="1">
+                </div>
+                <br>
+                <button id="saveBtn" class="btn-primary" onclick="saveProduct()">Save Product</button>
+                <button id="cancelEditBtn" class="btn-secondary hidden" onclick="resetForm()">Cancel Edit</button>
+            </div>
+
+            <!-- USER: BUY PRODUCT -->
+            <div id="userBuyForm" class="card hidden">
+                <h3>Buy Product</h3>
+                <div class="form-group">
+                    <label>Select Product:</label><br>
+                    <select id="buyProductSelect"></select>
+                </div>
+                <div class="form-group">
+                    <label>Quantity to Buy:</label><br>
+                    <input type="number" id="buyQuantity" value="1" min="1">
+                </div>
+                <button class="btn-primary" onclick="buyProduct()">Checkout / Buy</button>
+            </div>
+
+            <!-- INVENTORY TABLE -->
+            <h3>Products & Inventory</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Product Name</th>
+                        <th>Category</th>
+                        <th>Stock</th>
+                        <th>Price</th>
+                        <th id="actionHeader">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="inventoryTableBody"></tbody>
+            </table>
+
+            <!-- ORDERS & SALES REPORT TABLE -->
+            <h3 id="ordersSectionTitle">Orders & Sales Report</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer Name</th>
+                        <th>Product Name</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                        <th>Payment Status</th>
+                        <th>Date</th>
+                        <th id="orderActionHeader">Order Action</th>
+                    </tr>
+                </thead>
+                <tbody id="salesTableBody"></tbody>
+            </table>
         </div>
-        <button class="btn-primary" onclick="login()">Login</button>
     </div>
 
-    <!-- DASHBOARD SECTION -->
-    <div id="dashboardSection" class="hidden">
-        <div class="top-bar">
-            <h2>Welcome, <span id="displayUser"></span> (<span id="displayRole"></span>)</h2>
-            <div style="max-width: 1150px; margin: 16px auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
-  <div style="background: white; padding: 18px; border-radius: 10px; border-left: 5px solid #2563eb; box-shadow: 0 2px 5px rgba(0,0,0,0.06);">
-    <div style="font-size: 0.8rem; color: #64748b; font-weight: 600;">SYSTEM MODULE</div>
-    <div style="font-size: 1.2rem; font-weight: 700; color: #0f172a;">Inventory and Sales System</div>
-  </div>
-  <div style="background: white; padding: 18px; border-radius: 10px; border-left: 5px solid #16a34a; box-shadow: 0 2px 5px rgba(0,0,0,0.06);">
-    <div style="font-size: 0.8rem; color: #64748b; font-weight: 600;">DATABASE STATUS</div>
-    <div style="font-size: 1.2rem; font-weight: 700; color: #16a34a;">● PostgreSQL Connected</div>
-  </div>
-  <div style="background: white; padding: 18px; border-radius: 10px; border-left: 5px solid #f59e0b; box-shadow: 0 2px 5px rgba(0,0,0,0.06);">
-    <div style="font-size: 0.8rem; color: #64748b; font-weight: 600;">CURRENCY & PRICING</div>
-    <div style="font-size: 1.2rem; font-weight: 700; color: #0f172a;">Philippine Peso (₱ PHP)</div>
-  </div>
-</div>
-            <div class="nav-buttons">
-                <button class="btn-danger" onclick="logout()">Logout</button>
-            </div>
-        </div>
+    <script>
+        const API_URL = 'https://onrender.com/api';
+        let currentUser = null;
+        let inventoryList = [];
 
-        <!-- ADMIN: ADD / UPDATE PRODUCT -->
-        <div id="adminProductForm" class="card hidden">
-            <h3 id="formTitle">Add New Product</h3>
-            <input type="hidden" id="editProductId">
-            <div class="form-group">
-                <label>Product Name:</label><br>
-                <input type="text" id="prodName" placeholder="e.g. Keyboard">
-            </div>
-            <div class="form-group">
-                <label>Stock Quantity:</label><br>
-                <input type="number" id="prodStock" min="0" placeholder="0">
-            </div>
-            <div class="form-group">
-                <label>Price (₱):</label><br>
-                <input type="number" id="prodPrice" step="0.01" min="0" placeholder="0.00">
-            </div>
-            <div class="form-group">
-                <label>Category ID:</label><br>
-                <input type="number" id="prodCategory" value="1" min="1">
-            </div>
-            <br>
-            <button id="saveBtn" class="btn-primary" onclick="saveProduct()">Save Product</button>
-            <button id="cancelEditBtn" class="btn-secondary hidden" onclick="resetForm()">Cancel Edit</button>
-        </div>
+        window.onload = function () {
+            logout();
+        };
 
-        <!-- USER: BUY PRODUCT -->
-        <div id="userBuyForm" class="card hidden">
-            <h3>Buy Product</h3>
-            <div class="form-group">
-                <label>Select Product:</label><br>
-                <select id="buyProductSelect"></select>
-            </div>
-            <div class="form-group">
-                <label>Quantity to Buy:</label><br>
-                <input type="number" id="buyQuantity" value="1" min="1">
-            </div>
-            <button class="btn-primary" onclick="buyProduct()">Checkout / Buy</button>
-        </div>
+        async function login() {
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
 
-        <!-- INVENTORY TABLE -->
-        <h3>Products & Inventory</h3>
-        <table>
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Product Name</th>
-                    <th>Category</th>
-                    <th>Stock</th>
-                    <th>Price</th>
-                    <th id="actionHeader">Actions</th>
-                </tr>
-            </thead>
-            <tbody id="inventoryTableBody"></tbody>
-        </table>
+            if (!username || !password) {
+                return alert('Please enter username and password.');
+            }
 
-        <!-- ORDERS & SALES REPORT TABLE -->
-        <h3 id="ordersSectionTitle">Orders & Sales Report</h3>
-        <table>
-            <thead>
-                <tr>
-                    <th>Order ID</th>
-                    <th>Customer Name</th>
-                    <th>Product Name</th>
-                    <th>Quantity</th>
-                    <th>Subtotal</th>
-                    <th>Payment Status</th>
-                    <th>Date</th>
-                    <th id="orderActionHeader">Order Action</th>
-                </tr>
-            </thead>
-            <tbody id="salesTableBody"></tbody>
-        </table>
-    </div>
-</div>
+            try {
+                const res = await fetch(API_URL + '/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: username, password: password })
+                });
+                const data = await res.json();
 
-<script>
-    const API_URL = 'http://localhost:3000/api';
-    let currentUser = null;
-    let inventoryList = [];
-
-    window.onload = function() {
-        logout();
-    };
-
-    async function login() {
-        const username = document.getElementById('username').value.trim();
-        const password = document.getElementById('password').value.trim();
-
-        if (!username || !password) {
-            return alert('Please enter username and password.');
+                if (data.success && data.username && data.role) {
+                    currentUser = { username: data.username, role: data.role };
+                    setupDashboard();
+                } else {
+                    alert(data.message || data.error || 'Login failed!');
+                }
+            } catch (err) {
+                alert('Cannot connect to server. Make sure node server.js is running!');
+            }
         }
 
-        try {
-            const res = await fetch(API_URL + '/login', {
+        function logout() {
+            localStorage.clear();
+            currentUser = null;
+            resetForm();
+            document.getElementById('dashboardSection').classList.add('hidden');
+            document.getElementById('loginSection').classList.remove('hidden');
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+
+        function setupDashboard() {
+            history.pushState({ page: 'dashboard' }, '', '#dashboard');
+            document.getElementById('loginSection').classList.add('hidden');
+            document.getElementById('dashboardSection').classList.remove('hidden');
+            document.getElementById('displayUser').innerText = currentUser.username;
+            document.getElementById('displayRole').innerText = currentUser.role.toUpperCase();
+
+            if (currentUser.role === 'admin') {
+                document.getElementById('adminProductForm').classList.remove('hidden');
+                document.getElementById('userBuyForm').classList.add('hidden');
+                document.getElementById('actionHeader').classList.remove('hidden');
+                document.getElementById('orderActionHeader').classList.add('hidden');
+                document.getElementById('ordersSectionTitle').innerText = 'Orders & Sales Report (All Sales)';
+            } else {
+                document.getElementById('adminProductForm').classList.add('hidden');
+                document.getElementById('userBuyForm').classList.remove('hidden');
+                document.getElementById('actionHeader').classList.add('hidden');
+                document.getElementById('orderActionHeader').classList.remove('hidden');
+                document.getElementById('ordersSectionTitle').innerText = 'My Purchased Orders';
+            }
+
+            reloadTables();
+        }
+
+        function reloadTables() {
+            loadInventory();
+            loadSales();
+        }
+
+        async function loadInventory() {
+            try {
+                const res = await fetch(API_URL + '/inventory');
+                const data = await res.json();
+                if (!Array.isArray(data)) {
+                    return alert('Inventory Error: ' + (data.error || 'Unknown error'));
+                }
+
+                inventoryList = data;
+                const tbody = document.getElementById('inventoryTableBody');
+                const select = document.getElementById('buyProductSelect');
+                tbody.innerHTML = '';
+                select.innerHTML = '';
+
+                inventoryList.forEach(function (item) {
+                    if (item.stock > 0) {
+                        const opt = document.createElement('option');
+                        opt.value = item.product_id;
+                        opt.textContent = item.product_name + ' - ₱' + item.price + ' (' + item.stock + ' in stock)';
+                        select.appendChild(opt);
+                    }
+
+                    const tr = document.createElement('tr');
+                    tr.innerHTML =
+                        '<td>' + item.product_id + '</td>' +
+                        '<td>' + item.product_name + '</td>' +
+                        '<td>' + (item.category_name || 'General') + '</td>' +
+                        '<td>' + item.stock + '</td>' +
+                        '<td>₱' + parseFloat(item.price).toFixed(2) + '</td>';
+
+                    if (currentUser && currentUser.role === 'admin') {
+                        const tdAction = document.createElement('td');
+
+                        const editBtn = document.createElement('button');
+                        editBtn.className = 'btn-update';
+                        editBtn.textContent = 'Edit / Update';
+                        editBtn.style.marginRight = '5px';
+                        editBtn.onclick = function () { editProduct(item.product_id); };
+
+                        const delBtn = document.createElement('button');
+                        delBtn.className = 'btn-danger';
+                        delBtn.textContent = 'Delete';
+                        delBtn.onclick = function () { deleteProduct(item.product_id); };
+
+                        tdAction.appendChild(editBtn);
+                        tdAction.appendChild(delBtn);
+                        tr.appendChild(tdAction);
+                    }
+                    tbody.appendChild(tr);
+                });
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        async function saveProduct() {
+            const id = document.getElementById('editProductId').value;
+            const product_name = document.getElementById('prodName').value.trim();
+            const stock = parseInt(document.getElementById('prodStock').value, 10);
+            const price = parseFloat(document.getElementById('prodPrice').value);
+            const category_id = parseInt(document.getElementById('prodCategory').value, 10) || 1;
+
+            if (!product_name || isNaN(stock) || isNaN(price)) {
+                return alert('Please fill out all product fields properly.');
+            }
+
+            const method = id ? 'PUT' : 'POST';
+            const url = id ? (API_URL + '/inventory/' + id) : (API_URL + '/inventory');
+            const res = await fetch(url, {
+                method: method,
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    product_name: product_name,
+                    stock: stock,
+                    price: price,
+                    category_id: category_id
+                })
+            });
+            const data = await res.json();
+            if (data.success) {
+                alert(data.message);
+                resetForm();
+                reloadTables();
+            } else {
+                alert('Error: ' + (data.error || data.message));
+            }
+        }
+
+        function editProduct(id) {
+            const product = inventoryList.find(function (p) { return p.product_id === id; });
+            if (!product) return;
+            document.getElementById('editProductId').value = product.product_id;
+            document.getElementById('prodName').value = product.product_name;
+            document.getElementById('prodStock').value = product.stock;
+            document.getElementById('prodPrice').value = product.price;
+            document.getElementById('prodCategory').value = product.category_id || 1;
+            document.getElementById('formTitle').innerText = 'Update Product #' + product.product_id;
+            document.getElementById('saveBtn').innerText = 'Update Product';
+            document.getElementById('saveBtn').className = 'btn-update';
+            document.getElementById('cancelEditBtn').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetForm() {
+            document.getElementById('editProductId').value = '';
+            document.getElementById('prodName').value = '';
+            document.getElementById('prodStock').value = '';
+            document.getElementById('prodPrice').value = '';
+            document.getElementById('prodCategory').value = '1';
+            document.getElementById('formTitle').innerText = 'Add New Product';
+            document.getElementById('saveBtn').innerText = 'Save Product';
+            document.getElementById('saveBtn').className = 'btn-primary';
+            document.getElementById('cancelEditBtn').classList.add('hidden');
+        }
+
+        async function deleteProduct(id) {
+            if (!confirm('Are you sure you want to delete this product?')) return;
+            const res = await fetch(API_URL + '/inventory/' + id, { method: 'DELETE' });
+            const data = await res.json();
+            if (data.success) {
+                alert(data.message);
+                reloadTables();
+            } else {
+                alert(data.message || data.error || 'Failed to delete product.');
+            }
+        }
+
+        async function buyProduct() {
+            const product_id = parseInt(document.getElementById('buyProductSelect').value, 10);
+            const quantity_sold = parseInt(document.getElementById('buyQuantity').value, 10);
+            if (!product_id || isNaN(quantity_sold) || quantity_sold <= 0) {
+                return alert('Please select a valid product and quantity.');
+            }
+            const res = await fetch(API_URL + '/checkout', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ username: username, password: password })
+                body: JSON.stringify({
+                    product_id: product_id,
+                    quantity_sold: quantity_sold,
+                    username: currentUser.username
+                })
             });
             const data = await res.json();
-
-            if (data.success && data.username && data.role) {
-                currentUser = { username: data.username, role: data.role };
-                setupDashboard();
+            if (data.success) {
+                alert(data.message);
+                document.getElementById('buyQuantity').value = 1;
+                reloadTables();
             } else {
-                alert(data.message || data.error || 'Login failed!');
+                alert('Checkout Error: ' + (data.message || data.error));
             }
-        } catch (err) {
-            alert('Cannot connect to server. Make sure node server.js is running!');
-        }
-    }
-
-    function logout() {
-        localStorage.clear();
-        currentUser = null;
-        resetForm();
-        document.getElementById('dashboardSection').classList.add('hidden');
-        document.getElementById('loginSection').classList.remove('hidden');
-        document.getElementById('username').value = '';
-        document.getElementById('password').value = '';
-    }
-
-    function setupDashboard() {
-        history.pushState({ page: 'dashboard' }, '', '#dashboard');
-        document.getElementById('loginSection').classList.add('hidden');
-        document.getElementById('dashboardSection').classList.remove('hidden');
-        document.getElementById('displayUser').innerText = currentUser.username;
-        document.getElementById('displayRole').innerText = currentUser.role.toUpperCase();
-
-        if (currentUser.role === 'admin') {
-            document.getElementById('adminProductForm').classList.remove('hidden');
-            document.getElementById('userBuyForm').classList.add('hidden');
-            document.getElementById('actionHeader').classList.remove('hidden');
-            document.getElementById('orderActionHeader').classList.add('hidden');
-            document.getElementById('ordersSectionTitle').innerText = 'Orders & Sales Report (All Sales)';
-        } else {
-            document.getElementById('adminProductForm').classList.add('hidden');
-            document.getElementById('userBuyForm').classList.remove('hidden');
-            document.getElementById('actionHeader').classList.add('hidden');
-            document.getElementById('orderActionHeader').classList.remove('hidden');
-            document.getElementById('ordersSectionTitle').innerText = 'My Purchased Orders';
         }
 
-        reloadTables();
-    }
+        async function loadSales() {
+            if (!currentUser) return;
+            try {
+                const url = API_URL + '/sales?username=' + encodeURIComponent(currentUser.username) + '&role=' + currentUser.role;
+                const res = await fetch(url);
+                const sales = await res.json();
 
-    function reloadTables() {
-        loadInventory();
-        loadSales();
-    }
+                if (!Array.isArray(sales)) {
+                    return alert('Sales Error: ' + (sales.error || 'Unknown error'));
+                }
 
-    async function loadInventory() {
-        try {
-            const res = await fetch(API_URL + '/inventory');
+                const tbody = document.getElementById('salesTableBody');
+                tbody.innerHTML = '';
+                const isAdmin = currentUser && currentUser.role === 'admin';
+
+                if (sales.length === 0) {
+                    const colspan = isAdmin ? 7 : 8;
+                    tbody.innerHTML = '<tr><td colspan="' + colspan + '" style="text-align: center;">No orders found.</td></tr>';
+                    return;
+                }
+
+                sales.forEach(function (s) {
+                    const dateStr = s.order_date ? new Date(s.order_date).toLocaleString() : 'N/A';
+                    const subtotalNum = parseFloat(s.subtotal);
+                    const formattedSubtotal = isNaN(subtotalNum) ? '₱0.00' : '₱' + subtotalNum.toFixed(2);
+
+                    const tr = document.createElement('tr');
+                    tr.innerHTML =
+                        '<td>' + s.order_id + '</td>' +
+                        '<td>' + s.customer_name + '</td>' +
+                        '<td>' + s.product_name + '</td>' +
+                        '<td>' + s.quantity + '</td>' +
+                        '<td>' + formattedSubtotal + '</td>' +
+                        '<td>' + (s.payment_status || 'Completed') + '</td>' +
+                        '<td>' + dateStr + '</td>';
+
+                    if (!isAdmin) {
+                        const tdAction = document.createElement('td');
+                        const cancelBtn = document.createElement('button');
+                        cancelBtn.className = 'btn-danger';
+                        cancelBtn.textContent = 'Cancel Order';
+                        cancelBtn.onclick = function () { cancelOrder(s.order_id); };
+                        tdAction.appendChild(cancelBtn);
+                        tr.appendChild(tdAction);
+                    }
+
+                    tbody.appendChild(tr);
+                });
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        async function cancelOrder(orderId) {
+            if (!confirm('Cancel Order #' + orderId + '? This will refund the order and return the items to stock.')) return;
+            const res = await fetch(API_URL + '/orders/' + orderId, { method: 'DELETE' });
             const data = await res.json();
-            if (!Array.isArray(data)) {
-                return alert('Inventory Error: ' + (data.error || 'Unknown error'));
+            if (data.success) {
+                alert(data.message);
+                reloadTables();
+            } else {
+                alert('Error cancelling order: ' + (data.message || data.error));
             }
-
-            inventoryList = data;
-            const tbody = document.getElementById('inventoryTableBody');
-            const select = document.getElementById('buyProductSelect');
-            tbody.innerHTML = '';
-            select.innerHTML = '';
-
-            inventoryList.forEach(function(item) {
-                if (item.stock > 0) {
-                    const opt = document.createElement('option');
-                    opt.value = item.product_id;
-                    opt.textContent = item.product_name + ' - ₱' + item.price + ' (' + item.stock + ' in stock)';
-                    select.appendChild(opt);
-                }
-
-                const tr = document.createElement('tr');
-                tr.innerHTML =
-                    '<td>' + item.product_id + '</td>' +
-                    '<td>' + item.product_name + '</td>' +
-                    '<td>' + (item.category_name || 'General') + '</td>' +
-                    '<td>' + item.stock + '</td>' +
-                    '<td>₱' + parseFloat(item.price).toFixed(2) + '</td>';
-
-                if (currentUser && currentUser.role === 'admin') {
-                    const tdAction = document.createElement('td');
-
-                    const editBtn = document.createElement('button');
-                    editBtn.className = 'btn-update';
-                    editBtn.textContent = 'Edit / Update';
-                    editBtn.style.marginRight = '5px';
-                    editBtn.onclick = function() { editProduct(item.product_id); };
-
-                    const delBtn = document.createElement('button');
-                    delBtn.className = 'btn-danger';
-                    delBtn.textContent = 'Delete';
-                    delBtn.onclick = function() { deleteProduct(item.product_id); };
-
-                    tdAction.appendChild(editBtn);
-                    tdAction.appendChild(delBtn);
-                    tr.appendChild(tdAction);
-                }
-                tbody.appendChild(tr);
-            });
-        } catch (err) {
-            console.error(err);
-        }
-    }
-
-    async function saveProduct() {
-        const id = document.getElementById('editProductId').value;
-        const product_name = document.getElementById('prodName').value.trim();
-        const stock = parseInt(document.getElementById('prodStock').value, 10);
-        const price = parseFloat(document.getElementById('prodPrice').value);
-        const category_id = parseInt(document.getElementById('prodCategory').value, 10) || 1;
-
-        if (!product_name || isNaN(stock) || isNaN(price)) {
-            return alert('Please fill out all product fields properly.');
         }
 
-        const method = id ? 'PUT' : 'POST';
-        const url = id ? (API_URL + '/inventory/' + id) : (API_URL + '/inventory');
-        const res = await fetch(url, {
-            method: method,
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                product_name: product_name,
-                stock: stock,
-                price: price,
-                category_id: category_id
-            })
-        });
-        const data = await res.json();
-        if (data.success) {
-            alert(data.message);
-            resetForm();
-            reloadTables();
-        } else {
-            alert('Error: ' + (data.error || data.message));
-        }
-    }
-
-    function editProduct(id) {
-        const product = inventoryList.find(function(p) { return p.product_id === id; });
-        if (!product) return;
-        document.getElementById('editProductId').value = product.product_id;
-        document.getElementById('prodName').value = product.product_name;
-        document.getElementById('prodStock').value = product.stock;
-        document.getElementById('prodPrice').value = product.price;
-        document.getElementById('prodCategory').value = product.category_id || 1;
-        document.getElementById('formTitle').innerText = 'Update Product #' + product.product_id;
-        document.getElementById('saveBtn').innerText = 'Update Product';
-        document.getElementById('saveBtn').className = 'btn-update';
-        document.getElementById('cancelEditBtn').classList.remove('hidden');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function resetForm() {
-        document.getElementById('editProductId').value = '';
-        document.getElementById('prodName').value = '';
-        document.getElementById('prodStock').value = '';
-        document.getElementById('prodPrice').value = '';
-        document.getElementById('prodCategory').value = '1';
-        document.getElementById('formTitle').innerText = 'Add New Product';
-        document.getElementById('saveBtn').innerText = 'Save Product';
-        document.getElementById('saveBtn').className = 'btn-primary';
-        document.getElementById('cancelEditBtn').classList.add('hidden');
-    }
-
-    async function deleteProduct(id) {
-        if (!confirm('Are you sure you want to delete this product?')) return;
-        const res = await fetch(API_URL + '/inventory/' + id, { method: 'DELETE' });
-        const data = await res.json();
-        if (data.success) {
-            alert(data.message);
-            reloadTables();
-        } else {
-            alert(data.message || data.error || 'Failed to delete product.');
-        }
-    }
-
-    async function buyProduct() {
-        const product_id = parseInt(document.getElementById('buyProductSelect').value, 10);
-        const quantity_sold = parseInt(document.getElementById('buyQuantity').value, 10);
-        if (!product_id || isNaN(quantity_sold) || quantity_sold <= 0) {
-            return alert('Please select a valid product and quantity.');
-        }
-        const res = await fetch(API_URL + '/checkout', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                product_id: product_id,
-                quantity_sold: quantity_sold,
-                username: currentUser.username
-            })
-        });
-        const data = await res.json();
-        if (data.success) {
-            alert(data.message);
-            document.getElementById('buyQuantity').value = 1;
-            reloadTables();
-        } else {
-            alert('Checkout Error: ' + (data.message || data.error));
-        }
-    }
-
-    async function loadSales() {
-        if (!currentUser) return;
-        try {
-            const url = API_URL + '/sales?username=' + encodeURIComponent(currentUser.username) + '&role=' + currentUser.role;
-            const res = await fetch(url);
-            const sales = await res.json();
-
-            if (!Array.isArray(sales)) {
-                return alert('Sales Error: ' + (sales.error || 'Unknown error'));
-            }
-
-            const tbody = document.getElementById('salesTableBody');
-            tbody.innerHTML = '';
-            const isAdmin = currentUser && currentUser.role === 'admin';
-
-            if (sales.length === 0) {
-                const colspan = isAdmin ? 7 : 8;
-                tbody.innerHTML = '<tr><td colspan="' + colspan + '" style="text-align: center;">No orders found.</td></tr>';
-                return;
-            }
-
-            sales.forEach(function(s) {
-                const dateStr = s.order_date ? new Date(s.order_date).toLocaleString() : 'N/A';
-                const subtotalNum = parseFloat(s.subtotal);
-                const formattedSubtotal = isNaN(subtotalNum) ? '₱0.00' : '₱' + subtotalNum.toFixed(2);
-
-                const tr = document.createElement('tr');
-                tr.innerHTML =
-                    '<td>' + s.order_id + '</td>' +
-                    '<td>' + s.customer_name + '</td>' +
-                    '<td>' + s.product_name + '</td>' +
-                    '<td>' + s.quantity + '</td>' +
-                    '<td>' + formattedSubtotal + '</td>' +
-                    '<td>' + (s.payment_status || 'Completed') + '</td>' +
-                    '<td>' + dateStr + '</td>';
-
-                if (!isAdmin) {
-                    const tdAction = document.createElement('td');
-                    const cancelBtn = document.createElement('button');
-                    cancelBtn.className = 'btn-danger';
-                    cancelBtn.textContent = 'Cancel Order';
-                    cancelBtn.onclick = function() { cancelOrder(s.order_id); };
-                    tdAction.appendChild(cancelBtn);
-                    tr.appendChild(tdAction);
-                }
-
-                tbody.appendChild(tr);
-            });
-        } catch (err) {
-            console.error(err);
-        }
-    }
-
-    async function cancelOrder(orderId) {
-        if (!confirm('Cancel Order #' + orderId + '? This will refund the order and return the items to stock.')) return;
-        const res = await fetch(API_URL + '/orders/' + orderId, { method: 'DELETE' });
-        const data = await res.json();
-        if (data.success) {
-            alert(data.message);
-            reloadTables();
-        } else {
-            alert('Error cancelling order: ' + (data.message || data.error));
-        }
-    }
-
-    window.addEventListener('popstate', function() {
-        logout();
-    });
-
-    window.addEventListener('pageshow', function(event) {
-        if (event.persisted || !currentUser) {
+        window.addEventListener('popstate', function () {
             logout();
-        }
-    });
-</script>
+        });
+
+        window.addEventListener('pageshow', function (event) {
+            if (event.persisted || !currentUser) {
+                logout();
+            }
+        });
+    </script>
 </body>
+
 </html>
